@@ -16,6 +16,10 @@ assignin('base', 'p3', p3);
 assignin('base', 'x1_0', x1_0);
 assignin('base', 'x2_0', x2_0);
 assignin('base', 'x3_0', x3_0);
+assignin('base', 'x4_0', 880);
+assignin('base', 'x5_0', 20);
+assignin('base', 'x6_0', 100);
+assignin('base', 'x7_0', 0);
 
 simOut = sim('third_lab', 'StopTime', '100');
 
@@ -24,7 +28,6 @@ x1 = get_sig(simOut, 'x1');
 x2 = get_sig(simOut, 'x2');
 x3 = get_sig(simOut, 'x3');
 
-t1  = simOut.tout;
 x4 = get_sig(simOut, 'x4');
 x5 = get_sig(simOut, 'x5');
 x6 = get_sig(simOut, 'x6');
