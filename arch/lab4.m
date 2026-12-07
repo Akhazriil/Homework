@@ -1,46 +1,66 @@
-%% Задание 4: полёт шара
+%% Задание 4: полёт шара для углов 30, 45, 60
 clear; clc; close all;
-cd('C:\Users\reino\Desktop\Учеба\Homework\arch')
+cd('C:\Users\reino\Desktop\Учёба\Homework\arch')
 
-alpha_deg = 30;                      % угол в градусах
+alpha_list = [30 45 60];      % три угла
 v0 = 10;
+N  = numel(alpha_list);
 
-alpha = pi*alpha_deg/180;
-vx0 = v0*cos(alpha);
-vy0 = v0*sin(alpha);
+T = cell(1,N); X = cell(1,N); Y = cell(1,N);
 
-assignin('base', 'vx0', vx0);
-assignin('base', 'vy0', vy0);
+for k = 1:N
+    alpha_deg = alpha_list(k);
+    alpha = pi*alpha_deg/180;
+    vx0 = v0*cos(alpha);
+    vy0 = v0*sin(alpha);
 
-simOut = sim('fourth_lab', 'StopTime', '2');
+    assignin('base', 'vx0', vx0);
+    assignin('base', 'vy0', vy0);
 
-t  = simOut.tout;
-x  = get_sig(simOut, 'x1');
-y  = get_sig(simOut, 'y1');
+    simOut = sim('fourth_lab', 'StopTime', '2');
 
-% --- График дальности ---
-figure('Color','w')
-plot(t, x, 'LineWidth', 2); grid on
+    T{k} = simOut.tout;
+    X{k} = get_sig(simOut, 'x1');
+    Y{k} = get_sig(simOut, 'y1');
+end
+
+colors = lines(N);
+
+% ---------- Дальность ----------
+figure('Color','w'); hold on; grid on
+for k = 1:N
+    plot(T{k}, X{k}, 'LineWidth', 2, 'Color', colors(k,:), ...
+        'DisplayName', sprintf('%d°', alpha_list(k)));
+end
 xlabel('t, с'); ylabel('x(t), м')
-title(sprintf('Дальность x(t), \\alpha = %d°', alpha_deg))
+title('Дальность x(t) для углов 30°, 45°, 60°')
+legend('Location','best')
 
-% --- График высоты ---
-figure('Color','w')
-plot(t, y, 'LineWidth', 2); grid on; hold on;
-yline(0, 'k--', 'LineWidth', 1.5); % Рисуем пунктирную линию "земли" (уровень 0)
-ylim([-1, max(y) + 1]);            % Оставляем место снизу, чтобы увидеть прямую линию
+% ---------- Высота ----------
+figure('Color','w'); hold on; grid on
+for k = 1:N
+    plot(T{k}, Y{k}, 'LineWidth', 2, 'Color', colors(k,:), ...
+        'DisplayName', sprintf('%d°', alpha_list(k)));
+end
+yline(0, 'k--', 'LineWidth', 1.5);
+ylim([-1, max(cellfun(@max,Y)) + 1]);
 xlabel('t, с'); ylabel('y(t), м')
-title(sprintf('Высота y(t), \\alpha = %d°', alpha_deg))
+title('Высота y(t) для углов 30°, 45°, 60°')
+legend('Location','best')
 
-% --- Траектория ---
-figure('Color','w')
-plot(x, y, 'LineWidth', 2); grid on; hold on;
-yline(0, 'k-', 'LineWidth', 2);    % Рисуем сплошную линию "земли"
-xlim([0, max(x) + 1]);             % Добавляем отступы по краям
-ylim([-1, max(y) + 1]);            % Добавляем отступ снизу
+% ---------- Траектория ----------
+figure('Color','w'); hold on; grid on
+for k = 1:N
+    plot(X{k}, Y{k}, 'LineWidth', 2, 'Color', colors(k,:), ...
+        'DisplayName', sprintf('%d°', alpha_list(k)));
+end
+yline(0, 'k-', 'LineWidth', 2);
+xlim([0, max(cellfun(@max,X)) + 1]);
+ylim([-1, max(cellfun(@max,Y)) + 1]);
 xlabel('x, м'); ylabel('y, м')
-title(sprintf('Траектория, \\alpha = %d°', alpha_deg))
-axis equal;                        % Сохраняем равный масштаб осей
+title('Траектории для углов 30°, 45°, 60°')
+legend('Location','best')
+axis equal
 
 %% вспомогательная функция
 function v = get_sig(simOut, name)

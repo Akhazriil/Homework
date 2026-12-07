@@ -11,9 +11,12 @@ dx0 = 0;
 assignin('base', 'x0',  x0);
 assignin('base', 'dx0', dx0);
 
-assignin('base', 'x0_lin',  x0);  assignin('base', 'dx0_lin',  dx0);
-assignin('base', 'x0_nl',   x0);  assignin('base', 'dx0_nl',   dx0);
-assignin('base', 'x0_damp', x0);  assignin('base', 'dx0_damp', dx0);
+assignin('base', 'x0_lin',  x0);
+assignin('base', 'dx0_lin',  dx0);
+assignin('base', 'x0_nl',   x0);
+assignin('base', 'dx0_nl',   dx0);
+assignin('base', 'x0_damp', x0);
+assignin('base', 'dx0_damp', dx0);
 
 simOut = sim(model, 'StopTime', num2str(T));
 
