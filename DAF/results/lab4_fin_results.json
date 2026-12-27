@@ -1,0 +1,122 @@
+{
+  "settings": {
+    "confidence_level": 0.95,
+    "tail_probability": 0.050000000000000044,
+    "price_count_requested": 400,
+    "maximum_calendar_gap_days_for_one_return": 4,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed_base": 42,
+    "return_type": "logarithmic",
+    "data_source": "локальные CSV-файлы data/SNGS.csv и data/T.csv; для T сохранён Yahoo Finance Adj Close"
+  },
+  "assets": {
+    "SNGS": {
+      "price_count": 400,
+      "return_count": 399,
+      "excluded_long_gap_returns": 0,
+      "date_start": "2024-03-11",
+      "date_end": "2025-10-01",
+      "adjustment": null,
+      "normality": {
+        "statistic": 0.9950714064039524,
+        "p_value": 0.23555630422477003,
+        "not_rejected_at_5_percent": true
+      },
+      "estimates": {
+        "alpha": 0.050000000000000044,
+        "mean": -0.0008843291962992102,
+        "std": 0.02025319614455162,
+        "var_historical": -0.032492439555534,
+        "es_historical": -0.04202351163376459,
+        "historical_tail_count": 20,
+        "var_normal": -0.03419787233202451,
+        "es_normal": -0.04266085627662585
+      },
+      "bootstrap": {
+        "historical": {
+          "point_estimate": -0.032492439555534,
+          "bootstrap_std": 0.002158933935001098,
+          "percentile_ci": [
+            -0.03828606095645265,
+            -0.029236006686621754
+          ],
+          "normal_ci": [
+            -0.036723872313137486,
+            -0.028261006797930508
+          ]
+        },
+        "normal": {
+          "point_estimate": -0.03419787233202451,
+          "bootstrap_std": 0.0015392658685640164,
+          "percentile_ci": [
+            -0.03707568513213726,
+            -0.03105694541290039
+          ],
+          "normal_ci": [
+            -0.037214777997041745,
+            -0.031180966667007273
+          ]
+        }
+      },
+      "bootstrap_seed": 42
+    },
+    "T": {
+      "price_count": 400,
+      "return_count": 399,
+      "excluded_long_gap_returns": 0,
+      "date_start": "2024-02-28",
+      "date_end": "2025-10-01",
+      "adjustment": {
+        "type": "скорректированная цена закрытия (Adj Close)",
+        "source": "Yahoo Finance, тикер T (AT&T)",
+        "description": "В локальном CSV сохранены скорректированные цены закрытия; сетевое обращение при расчёте не требуется."
+      },
+      "normality": {
+        "statistic": 0.9500137688430333,
+        "p_value": 2.2951162917474722e-10,
+        "not_rejected_at_5_percent": false
+      },
+      "estimates": {
+        "alpha": 0.050000000000000044,
+        "mean": 0.0014089246669203581,
+        "std": 0.013317135973283899,
+        "var_historical": -0.020070772391077032,
+        "es_historical": -0.030120417953984957,
+        "historical_tail_count": 20,
+        "var_normal": -0.020495814739341586,
+        "es_normal": -0.02606050226449021
+      },
+      "bootstrap": {
+        "historical": {
+          "point_estimate": -0.020070772391077032,
+          "bootstrap_std": 0.0019110567765552372,
+          "percentile_ci": [
+            -0.023100465610719607,
+            -0.01646745452547205
+          ],
+          "normal_ci": [
+            -0.023816374845536507,
+            -0.01632516993661756
+          ]
+        },
+        "normal": {
+          "point_estimate": -0.020495814739341586,
+          "bootstrap_std": 0.0015918047524861175,
+          "percentile_ci": [
+            -0.023670219273902598,
+            -0.017409392883718507
+          ],
+          "normal_ci": [
+            -0.02361569472463407,
+            -0.0173759347540491
+          ]
+        }
+      },
+      "bootstrap_seed": 43
+    }
+  },
+  "figures": {
+    "returns": "results\\lab4_returns.png",
+    "bootstrap": "results\\lab4_bootstrap.png"
+  }
+}

@@ -1,0 +1,130 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfonttt{Consolas}
+
+\usepackage{amsmath}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\setlength{\parindent}{1.25cm}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.2cm,itemsep=0.25em,topsep=0.25em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Лабораторная работа № 4. Оценка VaR и ES}
+\end{center}
+
+\section{Задание}
+
+\begin{enumerate}[label=\arabic*.]
+ \item Собрать данные по 2 акциям (не менее 252 значений). Доходность одной акции должна быть нормальной.
+ \item Построить VAR и ES:
+ \begin{enumerate}[label=\alph*)]
+  \item историческим методом;
+  \item параметрическим методом.
+ \end{enumerate}
+ \item Применить бутстреп:
+ \begin{enumerate}[label=\alph*)]
+  \item найти стандартное отклонение VaR;
+  \item найти доверительные интервалы для VaR непараметрическим и параметрическим методами.
+ \end{enumerate}
+ \item Сделать выводы и оформить отчет.
+\end{enumerate}
+
+\section{Исходные данные и способ расчёта}
+
+\begin{table}[H]
+\centering
+\caption{Что взято для расчёта}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+ & SNGS & AT\&T (T) & Требование \\
+\midrule
+Число цен & 400 & 400 & не менее 252 значений \\
+Лог-доходностей & 399 & 399 & не менее 252 значений \\
+Источник & локальный CSV & Yahoo Finance Adj Close & ---
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Доходность считалась как $r_t=\ln(P_t/P_{t-1})$. Рассматривался уровень доверия 95\%, то есть нижние 5\% доходностей.
+
+Исторический VaR --- пятый процентиль доходностей, ES --- средняя доходность наблюдений не выше VaR. Параметрический расчёт использует формулы
+\[
+VaR=\mu+z_{0.05}\sigma,\qquad
+ES=\mu-\sigma\frac{\varphi(z_{0.05})}{0.05},
+\qquad z_{0.05}\approx-1{,}645.
+\]
+Значения VaR и ES отрицательные, потому что записаны как доходности. Соответствующий убыток имеет ту же величину, но положительный знак.
+
+При повторных расчётах 10\,000 раз создавалась выборка из 399 доходностей, случайно выбранных с возвращением. Для каждой выборки отдельно пересчитывались два варианта VaR; по ним найдены разброс и два 95\%-х интервала: по порядку значений и по формуле «оценка $\pm 1{,}96$ стандартного отклонения».
+
+\section{Результаты}
+
+\begin{table}[H]
+\centering
+\caption{VaR и ES при доверии 95\%}
+\begin{tabularx}{\textwidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Акция & VaR историческим & ES историческим & VaR параметрический & ES параметрический \\
+\midrule
+SNGS & $-3{,}25\%$ & $-4{,}20\%$ & $-3{,}42\%$ & $-4{,}27\%$ \\
+AT\&T (T) & $-2{,}01\%$ & $-3{,}01\%$ & $-2{,}05\%$ & $-2{,}61\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Разброс и доверительные интервалы VaR}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llrr>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+Акция & Способ VaR & Оценка & Разброс, п.п. & Интервал по порядку & Интервал по разбросу \\
+\midrule
+SNGS & По истории & $-3{,}25\%$ & 0{,}216 & $[-3{,}83\%;\,-2{,}92\%]$ & $[-3{,}67\%;\,-2{,}83\%]$ \\
+SNGS & По формуле & $-3{,}42\%$ & 0{,}154 & $[-3{,}71\%;\,-3{,}11\%]$ & $[-3{,}72\%;\,-3{,}12\%]$ \\
+AT\&T (T) & По истории & $-2{,}01\%$ & 0{,}191 & $[-2{,}31\%;\,-1{,}65\%]$ & $[-2{,}38\%;\,-1{,}63\%]$ \\
+AT\&T (T) & По формуле & $-2{,}05\%$ & 0{,}159 & $[-2{,}37\%;\,-1{,}74\%]$ & $[-2{,}36\%;\,-1{,}74\%]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{results/lab4_returns.png}
+\caption{Доходности акций и границы возможных убытков}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{results/lab4_bootstrap.png}
+\caption{Как менялся расчёт VaR на пробных выборках}
+\end{figure}
+
+\section{Выводы}
+
+\begin{itemize}
+ \item По двум акциям получено одинаковое число наблюдаемых доходностей --- 399, что больше требуемых 252.
+ \item Исторический VaR составил $-3{,}25\%$ для SNGS и $-2{,}01\%$ для AT\&T. Параметрический расчёт дал близкие результаты: $-3{,}42\%$ и $-2{,}05\%$.
+ \item ES показывает более глубокий убыток в худших 5\% случаев: $-4{,}20\%$ и $-3{,}01\%$ по историческому способу.
+ \item Повторные выборки показали разброс VaR и диапазоны возможных значений; они приведены в таблице.
+ \item Все результаты относятся к выбранному периоду и могут измениться на других данных.
+\end{itemize}
+
+\end{document}
